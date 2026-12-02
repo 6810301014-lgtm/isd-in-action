@@ -1,5 +1,7 @@
+
 package tacos.web;
 
+import java.security.Principal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -18,9 +20,11 @@ import org.springframework.web.bind.annotation.SessionAttributes;
 import lombok.extern.slf4j.Slf4j;
 import tacos.Ingredient;
 import tacos.Ingredient.Type;
-import tacos.TacoOrder;
 import tacos.Taco;
+import tacos.TacoOrder;
+import tacos.User;
 import tacos.data.IngredientRepository;
+import tacos.data.UserRepository;
 
 @Slf4j
 @Controller
@@ -29,20 +33,25 @@ import tacos.data.IngredientRepository;
 public class DesignTacoController {
 
   private final IngredientRepository ingredientRepo;
+  private final UserRepository userRepo;
 
   public DesignTacoController(
-        IngredientRepository ingredientRepo) {
+      IngredientRepository ingredientRepo,
+      UserRepository userRepo) {
     this.ingredientRepo = ingredientRepo;
+    this.userRepo = userRepo;
   }
 
   @ModelAttribute
   public void addIngredientsToModel(Model model) {
     List<Ingredient> ingredients = new ArrayList<>();
-    ingredientRepo.findAll().forEach(i -> ingredients.add(i));
+    ingredientRepo.findAll().forEach(ingredients::add);
 
     Type[] types = Ingredient.Type.values();
+
     for (Type type : types) {
-      model.addAttribute(type.name().toLowerCase(),
+      model.addAttribute(
+          type.name().toLowerCase(),
           filterByType(ingredients, type));
     }
   }
@@ -57,6 +66,12 @@ public class DesignTacoController {
     return new Taco();
   }
 
+  @ModelAttribute(name = "user")
+  public User user(Principal principal) {
+    String username = principal.getName();
+    return userRepo.findByUsername(username);
+  }
+
   @GetMapping
   public String showDesignForm() {
     return "design";
@@ -64,7 +79,8 @@ public class DesignTacoController {
 
   @PostMapping
   public String processTaco(
-      @Valid Taco taco, Errors errors,
+      @Valid Taco taco,
+      Errors errors,
       @ModelAttribute TacoOrder tacoOrder) {
 
     if (errors.hasErrors()) {
@@ -78,11 +94,11 @@ public class DesignTacoController {
   }
 
   private Iterable<Ingredient> filterByType(
-      List<Ingredient> ingredients, Type type) {
-    return ingredients
-              .stream()
-              .filter(x -> x.getType().equals(type))
-              .collect(Collectors.toList());
-  }
+      List<Ingredient> ingredients,
+      Type type) {
 
+    return ingredients.stream()
+        .filter(x -> x.getType().equals(type))
+        .collect(Collectors.toList());
+  }
 }
