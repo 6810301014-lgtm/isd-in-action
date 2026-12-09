@@ -1,4 +1,3 @@
-
 package tacos.security;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -16,9 +15,7 @@ public class RegistrationController {
   private final UserRepository userRepo;
   private final PasswordEncoder passwordEncoder;
 
-  public RegistrationController(
-      UserRepository userRepo,
-      PasswordEncoder passwordEncoder) {
+  public RegistrationController(UserRepository userRepo, PasswordEncoder passwordEncoder) {
     this.userRepo = userRepo;
     this.passwordEncoder = passwordEncoder;
   }
