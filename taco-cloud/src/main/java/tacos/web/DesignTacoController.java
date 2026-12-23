@@ -24,6 +24,7 @@ import tacos.Taco;
 import tacos.User;
 import tacos.data.IngredientRepository;
 import tacos.data.UserRepository;
+import tacos.TacoOrder;
 
 @Slf4j
 @Controller
@@ -33,8 +34,6 @@ public class DesignTacoController {
 
   private final IngredientRepository ingredientRepo;
   private final UserRepository userRepo;
-
-  private UserRepository userRepo;
 
   public DesignTacoController(
         IngredientRepository ingredientRepo,

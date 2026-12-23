@@ -26,7 +26,7 @@
     <project.reporting.outputEncoding>
       UTF-8</project.reporting.outputEncoding>
     <java.version>25</java.version>
-    <lombok.version>1.18.38</lombok.version>
+    <lombok.version>1.18.42</lombok.version>
   </properties>
 
   <dependencies>
@@ -126,7 +126,12 @@
       <artifactId>spring-security-test</artifactId>
       <scope>test</scope>
     </dependency>
-    <!-- end::springSecurity[] -->
+    <dependency>
+      <groupId>tacos</groupId>
+      <artifactId>tacocloud-domain</artifactId>
+      <version>0.0.1-SNAPSHOT</version>
+    </dependency>
+        <!-- end::springSecurity[] -->
   </dependencies>
 
   <build>

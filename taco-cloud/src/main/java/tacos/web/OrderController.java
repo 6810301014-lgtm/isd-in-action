@@ -18,6 +18,9 @@ import tacos.TacoOrder;
 import tacos.User;
 import tacos.data.OrderRepository;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 @Controller
 @RequestMapping("/orders")
 @SessionAttributes("tacoOrder")
